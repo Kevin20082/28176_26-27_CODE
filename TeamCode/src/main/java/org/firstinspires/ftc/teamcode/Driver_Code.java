@@ -15,6 +15,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 @TeleOp(name = "Driver_Code", group = "Examples")
 public class Driver_Code extends LinearOpMode {
 
+    private double frontLeft_RPM = 0;
+    private double frontRight_RPM = 0;
+    private double backLeft_RPM = 0;
+    private double backRight_RPM = 0;
+
+
     @Override
     public void runOpMode() throws InterruptedException {
 
@@ -55,9 +61,9 @@ public class Driver_Code extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            double rotate = gamepad1.left_stick_y;
-            double strafe = -gamepad1.left_stick_x;
-            double drive  = -gamepad1.right_stick_x;
+            double rotate =  gamepad1.left_stick_y;
+            double strafe =  -gamepad1.left_stick_x;
+            double drive  =  -gamepad1.right_stick_x;
 
             double[] speeds = {
                     (drive - strafe + rotate), // Front Left
@@ -77,8 +83,18 @@ public class Driver_Code extends LinearOpMode {
             backLeft.setPower(speeds[2]);
             backRight.setPower(speeds[3]);
 
+            frontLeft_RPM = (frontLeft.getVelocity() * 60.0) / 28;
+            frontRight_RPM = (frontRight.getVelocity() * 60.0) / 28;
+            backLeft_RPM = (backLeft.getVelocity() * 60.0) / 28;
+            backRight_RPM = (backRight.getVelocity() * 60.0) / 28;
+
             pinpoint.update();
             Pose2D pos = pinpoint.getPosition();
+
+            telemetry.addData("frontLeft_RPM", frontLeft_RPM);
+            telemetry.addData("frontRight_RPM", frontRight_RPM);
+            telemetry.addData("backLeft_RPM", backLeft_RPM);
+            telemetry.addData("backRight_RPM", backRight_RPM);
 
             telemetry.addData("X encoder (ticks)", pinpoint.getEncoderX());
             telemetry.addData("Y encoder (ticks)", pinpoint.getEncoderY());
