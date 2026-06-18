@@ -30,9 +30,9 @@ public class Driver_Code extends LinearOpMode {
         DcMotorEx backRight  = hardwareMap.get(DcMotorEx.class, "Back Right Motor");
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
-        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeft.setDirection(DcMotorSimple.Direction.FORWARD); // flip from REVERSE
         frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
-        backLeft.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
 
         IMU imu = hardwareMap.get(IMU.class, "imu");
         RevHubOrientationOnRobot orientation = new RevHubOrientationOnRobot(
@@ -61,14 +61,14 @@ public class Driver_Code extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            double rotate =  gamepad1.left_stick_y;
-            double strafe =  -gamepad1.left_stick_x;
-            double drive  =  -gamepad1.right_stick_x;
+            double drive =  -gamepad1.left_stick_y;
+            double strafe =  gamepad1.left_stick_x;
+            double rotate  =  gamepad1.right_stick_x;
 
             double[] speeds = {
-                    (drive - strafe + rotate), // Front Left
+                    (drive + strafe + rotate), // Front Left
                     (drive - strafe - rotate), // Front Right
-                    (drive + strafe + rotate), // Back Left
+                    (drive - strafe + rotate), // Back Left
                     (drive + strafe - rotate)  // Back Right
             };
 
