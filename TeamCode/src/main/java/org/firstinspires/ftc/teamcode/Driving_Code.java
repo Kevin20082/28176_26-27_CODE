@@ -55,7 +55,6 @@ public class Driving_Code extends LinearOpMode {
             Update_Intake();
             Update_FW_Strengths();
             Run_FlyWheels();
-            getCurrentRPM();
             Update_Teletuby();
         }
     }
