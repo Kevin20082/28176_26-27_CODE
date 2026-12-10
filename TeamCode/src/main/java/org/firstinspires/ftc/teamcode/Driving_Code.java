@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.Range;
+import com.qualcomm.robotcore.hardware.CRServo;
 
 /*
  *   Controls
@@ -35,10 +36,13 @@ public class Driving_Code extends LinearOpMode {
     private DcMotorEx frontLeft, frontRight, backLeft, backRight;
     private DcMotor intake;
     private DcMotorEx flywheel, flywheelCounter;
+    private CRServo TServo;
     private IMU imu;
 
-    private static final double TPR = 28.0 * 3.0;
-    private static final double FW_Increment = .05;
+    private static final double TPR = 28.0 * 3 / 2;
+
+    private double FlyWheel_RPM = 0.0;
+    private double T_RPM_Lim = 2000;
     
     @Override
     public void runOpMode() throws InterruptedException {
@@ -55,6 +59,7 @@ public class Driving_Code extends LinearOpMode {
             Update_Intake();
             Update_FW_Strengths();
             Run_FlyWheels();
+            Run_Transfer();
             Update_Teletuby();
         }
     }
@@ -63,6 +68,8 @@ public class Driving_Code extends LinearOpMode {
         frontRight = hardwareMap.get(DcMotorEx.class, "frontRight");
         backLeft = hardwareMap.get(DcMotorEx.class, "backLeft");
         backRight = hardwareMap.get(DcMotorEx.class, "backRight");
+
+        TServo = hardwareMap.get(CRServo.class, "TServo");
 
         intake = hardwareMap.get(DcMotor.class, "intake");
 
@@ -162,6 +169,14 @@ public class Driving_Code extends LinearOpMode {
         } else {
             flywheel.setPower(0.0);
             flywheelCounter.setPower(0.0);
+        }
+        FlyWheel_RPM = getCurrentRPM(flywheel);
+    }
+
+    private void Run_Transfer() {
+        if ((FlyWheel_RPM >= T_RPM_Lim) && (intakeOn)) {
+            TServo.setPower(1);
+        } else {TServo.setPower(0);
         }
     }
 
