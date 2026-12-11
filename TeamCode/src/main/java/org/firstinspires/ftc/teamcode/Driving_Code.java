@@ -175,7 +175,7 @@ public class Driving_Code extends LinearOpMode {
 
     private void Run_Transfer() {
         if ((FlyWheel_RPM >= T_RPM_Lim) && (intakeOn)) {
-            TServo.setPower(1);
+            TServo.setPower(-1);
         } else {TServo.setPower(0);
         }
     }
